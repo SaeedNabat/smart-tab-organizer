@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Icon Generator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      text-align: center;
+      background: #f5f5f5;
+    }
+    .instructions {
+      max-width: 600px;
+      margin: 0 auto 30px;
+      padding: 20px;
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    .icon-container {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin: 20px 0;
+    }
+    canvas {
+      border: 2px solid #333;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    canvas:hover {
+      transform: scale(1.05);
+    }
+    .label {
+      font-size: 14px;
+      margin-top: 5px;
+      font-weight: bold;
+    }
+    .icon-wrapper {
+      text-align: center;
+    }
+    h1 {
+      color: #667eea;
+    }
+    .note {
+      color: #666;
+      font-size: 14px;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="instructions">
+    <h1>📦 Smart Tab Organizer Icon Generator</h1>
+    <p><strong>Instructions:</strong> Right-click on each icon below and select "Save image as..." to download them. Save with the exact names shown below the icons.</p>
+    <p class="note">💡 Tip: You can also create custom icons using any image editor or online icon generator.</p>
+  </div>
+
+  <div class="icon-container">
+    <div class="icon-wrapper">
+      <canvas id="icon16" width="16" height="16"></canvas>
+      <div class="label">icon16.png</div>
+    </div>
+    <div class="icon-wrapper">
+      <canvas id="icon48" width="48" height="48"></canvas>
+      <div class="label">icon48.png</div>
+    </div>
+    <div class="icon-wrapper">
+      <canvas id="icon128" width="128" height="128"></canvas>
+      <div class="label">icon128.png</div>
+    </div>
+  </div>
+
+  <script>
+    // Create simple gradient icons
+    function createIcon(canvasId, size) {
+      const canvas = document.getElementById(canvasId);
+      const ctx = canvas.getContext('2d');
+      
+      // Create gradient background
+      const gradient = ctx.createLinearGradient(0, 0, size, size);
+      gradient.addColorStop(0, '#667eea');
+      gradient.addColorStop(1, '#764ba2');
+      
+      ctx.fillStyle = gradient;
+      ctx.fillRect(0, 0, size, size);
+      
+      // Add a simple tab icon design
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
+      
+      if (size === 16) {
+        // Simple folder icon for 16x16
+        ctx.fillRect(3, 6, 10, 7);
+        ctx.fillRect(3, 4, 6, 2);
+      } else if (size === 48) {
+        // Medium folder icon for 48x48
+        ctx.fillRect(8, 18, 32, 22);
+        ctx.fillRect(8, 12, 18, 6);
+      } else {
+        // Large folder icon for 128x128
+        ctx.fillRect(20, 48, 88, 60);
+        ctx.fillRect(20, 32, 48, 16);
+      }
+      
+      // Add download functionality
+      canvas.addEventListener('click', () => {
+        const link = document.createElement('a');
+        link.download = `${canvasId}.png`;
+        link.href = canvas.toDataURL();
+        link.click();
+      });
+    }
+    
+    // Generate all icons
+    createIcon('icon16', 16);
+    createIcon('icon48', 48);
+    createIcon('icon128', 128);
+  </script>
+</body>
+</html>
